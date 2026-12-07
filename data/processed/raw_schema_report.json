@@ -1,0 +1,109 @@
+{
+  "raw_columns": [
+    "status",
+    "price",
+    "bed",
+    "bath",
+    "acre_lot",
+    "city",
+    "state",
+    "zip_code",
+    "house_size",
+    "property_type",
+    "prev_sold_date"
+  ],
+  "dtypes_summary": {
+    "status": "object",
+    "price": "float64",
+    "bed": "float64",
+    "bath": "float64",
+    "acre_lot": "float64",
+    "city": "object",
+    "state": "object",
+    "zip_code": "int64",
+    "house_size": "float64",
+    "property_type": "object",
+    "prev_sold_date": "object"
+  },
+  "missing_summary": [
+    {
+      "column": "status",
+      "dtype": "object",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "price",
+      "dtype": "float64",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "bed",
+      "dtype": "float64",
+      "non_null_count": 3124,
+      "missing_count": 91,
+      "missing_pct": 2.83
+    },
+    {
+      "column": "bath",
+      "dtype": "float64",
+      "non_null_count": 3134,
+      "missing_count": 81,
+      "missing_pct": 2.52
+    },
+    {
+      "column": "acre_lot",
+      "dtype": "float64",
+      "non_null_count": 3140,
+      "missing_count": 75,
+      "missing_pct": 2.33
+    },
+    {
+      "column": "city",
+      "dtype": "object",
+      "non_null_count": 3134,
+      "missing_count": 81,
+      "missing_pct": 2.52
+    },
+    {
+      "column": "state",
+      "dtype": "object",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "zip_code",
+      "dtype": "int64",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "house_size",
+      "dtype": "float64",
+      "non_null_count": 3135,
+      "missing_count": 80,
+      "missing_pct": 2.49
+    },
+    {
+      "column": "property_type",
+      "dtype": "object",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "prev_sold_date",
+      "dtype": "object",
+      "non_null_count": 3215,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  ],
+  "is_demo": true,
+  "source_label": "DEMO ONLY \u2014 Synthetic Demonstration Data (Not Verified Real Estate Transactions)"
+}

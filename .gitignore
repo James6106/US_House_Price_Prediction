@@ -1,0 +1,36 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Node / Vite Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment Secrets
+.env
+.env.local
+
+# Real Estate Datasets & Trained Model Artifacts
+backend/data/raw/*.csv
+backend/data/raw/*.zip
+backend/data/processed/*.db
+backend/data/processed/*.csv
+backend/data/processed/*.json
+data/raw/*.csv
+data/raw/*.zip
+backend/models/*.joblib
+backend/models/*.json
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

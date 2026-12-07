@@ -1,0 +1,78 @@
+{
+  "source_file": "demo_usa_real_estate.csv",
+  "is_demo": true,
+  "source_label": "DEMO ONLY \u2014 Synthetic Demonstration Data (Not Verified Real Estate Transactions)",
+  "initial_rows": 3215,
+  "final_rows": 3200,
+  "total_rows_removed": 15,
+  "numeric_features": [
+    "bedrooms",
+    "bathrooms",
+    "living_area_sqft",
+    "lot_area_sqft"
+  ],
+  "categorical_features": [
+    "state",
+    "city",
+    "zip_code",
+    "property_type"
+  ],
+  "has_valid_sold_date": true,
+  "column_mapping": {
+    "price": "price",
+    "bed": "bedrooms",
+    "bath": "bathrooms",
+    "house_size": "living_area_sqft",
+    "acre_lot": "acre_lot",
+    "state": "state",
+    "city": "city",
+    "zip_code": "zip_code",
+    "property_type": "property_type",
+    "prev_sold_date": "sold_date",
+    "status": "status"
+  },
+  "steps": [
+    {
+      "step": "Remove exact duplicate rows",
+      "rows_removed": 15,
+      "rows_remaining": 3200,
+      "reason": "Duplicate listings bias frequency distributions and inflate validation scores if split across train/test."
+    },
+    {
+      "step": "Drop records missing price or state",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Supervised price prediction requires a valid target price and US state."
+    },
+    {
+      "step": "Filter non-residential or corrupted prices (< $10,000 or > $100,000,000)",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Removes placeholder $0/$1 listings, rental prices, or data-entry typos while retaining valid luxury homes."
+    },
+    {
+      "step": "Validate bedrooms (0 to 20, keeping NaN for pipeline imputation)",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Removes impossible negative or extreme bedroom counts while preserving missing values for leak-free imputation."
+    },
+    {
+      "step": "Validate bathrooms (0.5 to 20.0, keeping NaN for pipeline imputation)",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Removes invalid zero/negative or extreme bathroom counts."
+    },
+    {
+      "step": "Validate living area (150 to 30,000 sq. ft., keeping NaN)",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Excludes impossible square footage entries (e.g., 1 sq. ft. placeholders)."
+    },
+    {
+      "step": "Validate lot area (0 to 500 acres, keeping NaN for pipeline imputation)",
+      "rows_removed": 0,
+      "rows_remaining": 3200,
+      "reason": "Excludes negative lot sizes and large commercial/agricultural land parcels (> 500 acres)."
+    }
+  ]
+}
