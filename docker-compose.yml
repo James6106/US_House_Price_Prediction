@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: us-homevalue-backend
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      REAL_ESTATE_API_KEY: ${REAL_ESTATE_API_KEY:-}
+      REAL_ESTATE_API_BASE_URL: ${REAL_ESTATE_API_BASE_URL:-}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost}
+      BACKEND_PORT: ${BACKEND_PORT:-8000}
+    volumes:
+      # Mount genuine dataset, SQLite DB, and trained ML model into the container
+      - ./backend/data:/app/backend/data
+      - ./backend/models:/app/backend/models
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: us-homevalue-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy

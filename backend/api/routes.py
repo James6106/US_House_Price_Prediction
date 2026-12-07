@@ -211,7 +211,7 @@ def model_info() -> dict:
 def predict_price(request: PredictRequest) -> dict:
     """Generate a real estate market valuation using the trained ML pipeline."""
     try:
-        return run_prediction(request.model_dump())
+        return run_prediction(request.model_dump(), bundle_path=MODEL_BUNDLE_PATH)
     except ModelNotTrainedError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:

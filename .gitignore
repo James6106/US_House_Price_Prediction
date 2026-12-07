@@ -34,3 +34,4 @@ backend/models/*.json
 .idea/
 .DS_Store
 Thumbs.db
+*.log

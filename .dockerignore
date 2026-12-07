@@ -1,0 +1,32 @@
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+*.log
+
+# Python environments & caches
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+
+# Node build artifacts (built cleanly inside Docker stage 1)
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Secrets
+.env
+.env.local
+
+# Large data/model files (mounted at runtime via docker-compose volumes)
+data/raw/*.csv
+data/raw/*.zip
+backend/data/raw/*.csv
+backend/data/raw/*.zip
+backend/data/processed/*.db
+backend/data/processed/*.csv
+backend/models/*.joblib

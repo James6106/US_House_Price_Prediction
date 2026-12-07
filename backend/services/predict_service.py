@@ -18,14 +18,15 @@ class ModelNotTrainedError(FileNotFoundError):
     """Raised when no genuine trained model exists yet."""
 
 
-def load_model_bundle(bundle_path: Path = MODEL_BUNDLE_PATH) -> Dict[str, object]:
-    if not bundle_path.exists():
+def load_model_bundle(bundle_path: Optional[Path] = None) -> Dict[str, object]:
+    target_path = bundle_path if bundle_path is not None else MODEL_BUNDLE_PATH
+    if not target_path.exists():
         raise ModelNotTrainedError(
             "The machine learning model has not been trained yet. "
             "Place a genuine US real estate CSV in backend/data/raw/ and run "
             "'python -m backend.training.train' from the project root."
         )
-    return joblib.load(bundle_path)
+    return joblib.load(target_path)
 
 
 def _format_label(feat: str) -> str:
@@ -45,7 +46,7 @@ def _format_label(feat: str) -> str:
 
 def run_prediction(
     payload: Dict[str, object],
-    bundle_path: Path = MODEL_BUNDLE_PATH,
+    bundle_path: Optional[Path] = None,
 ) -> Dict[str, object]:
     """Validate input payload, check training coverage, and run trained model inference."""
     bundle = load_model_bundle(bundle_path)
